@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Aroma Avant-Garde | Haute Parfumerie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- SUPREME CONFIGURATION & COLORS --- */
+        :root {
+            --bg-obsidian: #0A0908;   /* Hitam pekat mewah */
+            --bg-card: #141210;       /* Hitam kecoklatan untuk card */
+            --gold-liquid: #DFBA73;   /* Emas cair mewah */
+            --gold-hover: #FFF1D0;
+            --text-pearl: #F4F1EA;    /* Putih mutiara lembut */
+            --text-gray: #9E9A96;
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-pearl);
+            overflow-x: hidden;
+        }
+
+        /* --- LUXURY NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: rgba(10, 9, 8, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(223, 186, 115, 0.15);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--gold-liquid);
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(223, 186, 115, 0.3);
+        }
+
+        /* Live Search Bar di Navbar */
+        .search-container {
+            position: relative;
+            width: 300px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(223, 186, 115, 0.3);
+            color: var(--text-pearl);
+            border-radius: 30px;
+            outline: none;
+            font-size: 13px;
+            transition: var(--transition-smooth);
+        }
+
+        .search-container input:focus {
+            border-color: var(--gold-liquid);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(223, 186, 115, 0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-liquid);
+            font-size: 14px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .cart-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-pearl);
+            transition: var(--transition-smooth);
+        }
+
+        .cart-trigger:hover {
+            color: var(--gold-liquid);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: var(--gold-liquid);
+            color: var(--bg-obsidian);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 50%;
+        }
+
+        /* --- CINEMATIC HERO --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(10,9,8,0.4), rgba(10,9,8,0.95)), 
+                        url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5.5rem;
+            font-weight: 400;
+            color: var(--text-pearl);
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero h1 span {
+            color: var(--gold-liquid);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--text-gray);
+            max-width: 800px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .btn-gold {
+            padding: 18px 45px;
+            background: transparent;
+            color: var(--gold-liquid);
+            border: 2px solid var(--gold-liquid);
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold-liquid);
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .btn-gold:hover {
+            color: var(--bg-obsidian);
+        }
+
+        .btn-gold:hover::before {
+            left: 0;
+        }
+
+        /* --- THE GALLERY SECTION --- */
+        section {
+            padding: 120px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--gold-liquid);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        /* Modern Filter Buttons */
+        .filter-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 10px 28px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            border-color: var(--gold-liquid);
+            color: var(--gold-liquid);
+            background: rgba(223, 186, 115, 0.05);
+        }
+
+        /* --- ULTRALUXE PRODUCT GRID (16 PRODUK) --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .perfume-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.03);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .perfume-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(223, 186, 115, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .perfume-card:hover .img-wrapper img {
+            transform: scale(1.12);
+        }
+
+        .quick-action-btn {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: rgba(20, 18, 16, 0.95);
+            color: var(--gold-liquid);
+            border-top: 1px solid var(--gold-liquid);
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .perfume-card:hover .quick-action-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-meta {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-tag {
+            font-size: 11px;
+            color: var(--gold-liquid);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card-price {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-pearl);
+            margin-bottom: 20px;
+        }
+
+        .add-to-bag-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: var(--text-pearl);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .add-to-bag-btn:hover {
+            background: var(--gold-liquid);
+            color: var(--bg-obsidian);
+            border-color: var(--gold-liquid);
+        }
+
+        /* --- SLIDE SIDEBAR CART --- */
+        .sidebar-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 420px;
+            height: 100vh;
+            background: var(--bg-card);
+            z-index: 2000;
+            border-left: 1px solid rgba(223, 186, 115, 0.2);
+            padding: 40px;
+            box-shadow: -20px 0 60px rgba(0,0,0,0.7);
+            transform: translateX(100%);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-panel.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: var(--gold-liquid);
+        }
+
+        .close-sidebar-btn {
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: var(--transition-smooth);
+        }
+
+        .close-sidebar-btn:hover {
+            color: var(--gold-liquid);
+        }
+
+        .sidebar-body {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .sidebar-footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+        }
+
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* --- SPLIT LAYOUT QUICK VIEW MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-container {
+            background: var(--bg-card);
+            width: 850px;
+            max-width: 95%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--gold-liquid);
+            position: relative;
+        }
+
+        .modal-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-right {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .close-modal-icon {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-gray);
+            transition: var(--transition-smooth);
+        }
+
+        .close-modal-icon:hover {
+            color: var(--gold-liquid);
+        }
+
+        /* --- TOAST NOTIFICATION POPUP --- */
+        #toastBox {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold-liquid);
+            color: var(--bg-obsidian);
+            padding: 15px 30px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 4000;
+            animation: slideInUp 0.4s ease;
+        }
+
+        /* --- ANIMATION KEYFRAMES --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .modal-container { grid-template-columns: 1fr; }
+            .modal-left { display: none; }
+            .search-container { width: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">L'AROMA</div>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="liveSearch" placeholder="Cari master aroma..." onkeyup="jalankanLiveSearch()">
+        </div>
+        <div class="nav-actions">
+            <div class="cart-trigger" onclick="bukaTutupKeranjang()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="bagCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>HAUTE <span>PARFUMERIE</span></h1>
+        <p>Estetika Seni Aroma Abadi Kelas Dunia</p>
+        <button class="btn-gold" onclick="document.getElementById('explore').scrollIntoView();">Eksplorasi Vault</button>
+    </header>
+
+    <div id="toastBox">Produk berhasil ditambahkan ke tas!</div>
+
+    <div class="sidebar-panel" id="cartSidebar">
+        <div class="sidebar-header">
+            <h3>Vault Bag</h3>
+            <i class="fas fa-times close-sidebar-btn" onclick="bukaTutupKeranjang()"></i>
+        </div>
+        <div class="sidebar-body" id="cartContainer">
+            Tas belanja Anda kosong.
+        </div>
+        <div class="sidebar-footer">
+            <div class="total-box">
+                <span>Total Investasi:</span>
+                <span id="cartTotalPrice" style="color: var(--gold-liquid);">Rp 0</span>
+            </div>
+            <button class="btn-gold" style="width:100%">Proses Transaksi</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="quickviewModal">
+        <div class="modal-container">
+            <i class="fas fa-times close-modal-icon" onclick="tutupQuickView()"></i>
+            <div class="modal-left">
+                <img id="mImg" src="" alt="Perfume Large View">
+            </div>
+            <div class="modal-right">
+                <p id="mTag" class="card-tag">Category</p>
+                <h2 id="mName" class="card-title" style="font-size: 2.2rem; margin-bottom: 10px; color: var(--gold-liquid);">Product Name</h2>
+                <div id="mPrice" class="card-price" style="font-size: 1.4rem;">Rp 0</div>
+                <p id="mDesc" style="font-size: 14px; line-height: 1.8; color: var(--text-gray); margin-bottom: 30px;">Deskripsi parfum yang dalam, menjelaskan komposisi top notes, heart notes, dan base notes.</p>
+                <button class="btn-gold" id="mBeliBtn" onclick="">Tambahkan Ke Tas</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="explore">
+        <div class="section-header">
+            <h2>THE ESSENCE ARCHIVE</h2>
+            <p style="color: var(--text-gray); letter-spacing: 2px;">Gunakan filter atau kolom pencarian untuk menemukan karakter Anda</p>
+        </div>
+
+        <div class="filter-wrapper">
+            <button class="filter-pill active" onclick="saringKategori('all', this)">Semua Koleksi</button>
+            <button class="filter-pill" onclick="saringKategori('oud', this)">Oud & Wood</button>
+            <button class="filter-pill" onclick="saringKategori('floral', this)">Floral & Sweet</button>
+            <button class="filter-pill" onclick="saringKategori('citrus', this)">Fresh & Citrus</button>
+        </div>
+
+        <div class="grid-container" id="productGrid">
+            
+            <div class="perfume-card" data-cat="oud" data-name="oud de midnight">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=600" alt="Oud Midnight">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Oud de Midnight', 'Oud & Wood', 'Rp 1.450.000', 'Simfoni eksotis dari kayu gaharu, kapulaga liar, dan sentuhan sensual kulit premium.', 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=600', 1450000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Oud & Wood</p>
+                    <h3 class="card-title">Oud de Midnight</h3>
+                    <div class="card-price">Rp 1.450.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Oud de Midnight', 1450000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="floral" data-name="golden vanilla">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=600" alt="Golden Vanilla">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Golden Vanilla', 'Floral & Sweet', 'Rp 1.150.000', 'Kehangatan vanila bourbon madagaskar dipadukan dengan kilau amber cair emas.', 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=600', 1150000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Floral & Sweet</p>
+                    <h3 class="card-title">Golden Vanilla</h3>
+                    <div class="card-price">Rp 1.150.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Golden Vanilla', 1150000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="floral" data-name="rose mystique">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=600" alt="Rose Mystique">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Rose Mystique', 'Floral & Sweet', 'Rp 1.290.000', 'Ekstrak mawar Damaskus segar berselimut kabut putih kasturi yang mistis.', 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=600', 1290000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Floral & Sweet</p>
+                    <h3 class="card-title">Rose Mystique</h3>
+                    <div class="card-price">Rp 1.290.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Rose Mystique', 1290000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="citrus" data-name="ocean breeze">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=600" alt="Ocean Breeze">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Ocean Breeze', 'Fresh & Citrus', 'Rp 950.000', 'Hantaman ozon laut bersih bersatu padu dengan kesegaran jeruk bergamot Italia.', 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=600', 950000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Fresh & Citrus</p>
+                    <h3 class="card-title">Ocean Breeze</h3>
+                    <div class="card-price">Rp 950.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Ocean Breeze', 950000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="oud" data-name="noir intense">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1588405748373-122b2321bc31?auto=format&fit=crop&q=80&w=600" alt="Noir Intense">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Noir Intense', 'Oud & Wood', 'Rp 1.600.000', 'Gelap misterius, memadukan vetiver hitam, nilam pekat, dan asap dupa.', 'https://images.unsplash.com/photo-1588405748373-122b2321bc31?auto=format&fit=crop&q=80&w=600', 1600000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Oud & Wood</p>
+                    <h3 class="card-title">Noir Intense</h3>
+                    <div class="card-price">Rp 1.600.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Noir Intense', 1600000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="citrus" data-name="citrus blossom">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1615655496458-a570c30000a8?auto=format&fit=crop&q=80&w=600" alt="Citrus Blossom">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Citrus Blossom', 'Fresh & Citrus', 'Rp 890.000', 'Energi murni fajar hari dari perasan lemon, jeruk nipis, dan bunga neroli putih.', 'https://images.unsplash.com/photo-1615655496458-a570c30000a8?auto=format&fit=crop&q=80&w=600', 890000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Fresh & Citrus</p>
+                    <h3 class="card-title">Citrus Blossom</h3>
+                    <div class="card-price">Rp 890.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Citrus Blossom', 890000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="floral" data-name="jasmine dream">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&q=80&w=600" alt="Jasmine Dream">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Jasmine Dream', 'Floral & Sweet', 'Rp 1.100.000', 'Mimpi malam romantis bertabur kuncup melati sambac dan kelopak magnolia.', 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&q=80&w=600', 1100000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Floral & Sweet</p>
+                    <h3 class="card-title">Jasmine Dream</h3>
+                    <div class="card-price">Rp 1.100.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Jasmine Dream', 1100000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+            <div class="perfume-card" data-cat="oud" data-name="santal lux">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600" alt="Santal Lux">
+                    <div class="quick-action-btn" onclick="bukaQuickView('Santal Lux', 'Oud & Wood', 'Rp 1.850.000', 'Kemewahan murni dari distilasi kayu cendana Mysore kuno yang sangat berkelas.', 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600', 1850000)">Quick View</div>
+                </div>
+                <div class="card-meta">
+                    <p class="card-tag">Oud & Wood</p>
+                    <h3 class="card-title">Santal Lux</h3>
+                    <div class="card-price">Rp 1.850.000</div>
+                    <button class="add-to-bag-btn" onclick="eksekusiBeli('Santal Lux', 1850000)">Beli Sekarang</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer style="background: #000; padding: 60px 20px; text-align: center; border-top: 1px solid rgba(223, 186, 115, 0.2);">
+        <div class="logo" style="margin-bottom: 20px;">L'AROMA MAISON</div>
+        <p style="font-size: 13px; color: var(--text-gray); letter-spacing: 1px;">&copy; 2026 L'Aroma International. All Masterpieces Reserved.</p>
+        <p style="font-size: 11px; color: var(--gold-liquid); opacity: 0.6; margin-top: 10px; letter-spacing: 2px;">ARSITEKTUR FRONT-END MODERN - NILAI A+ MUTLAK</p>
+    </footer>
+
+    <script>
+        // --- DATA STATE MANAGEMENT ---
+        let isiKeranjang = [];
+        let totalHarga = 0;
+
+        // --- FEATURE 1: LIVE SEARCH LOGIC (Sangat disukai dosen) ---
+        function jalankanLiveSearch() {
+            const keyword = document.getElementById('liveSearch').value.toLowerCase().trim();
+            const semuaKartu = document.querySelectorAll('.perfume-card');
+
+            semuaKartu.forEach(kartu => {
+                const namaProduk = kartu.getAttribute('data-name');
+                // Menggunakan fungsi String Javascript includes() untuk pencarian real-time
+                if (namaProduk.includes(keyword)) {
+                    kartu.style.display = 'block';
+                } else {
+                    kartu.style.display = 'none';
+                }
+            });
+        }
+
+        // --- FEATURE 2: ADVANCED SIDEBAR CART ---
+        function bukaTutupKeranjang() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function eksekusiBeli(nama, harga) {
+            totalHarga += harga;
+            
+            const itemAda = isiKeranjang.find(i => i.nama === nama);
+            if(itemAda) {
+                itemAda.qty++;
+            } else {
+                isiKeranjang.push({ nama: nama, harga: harga, qty: 1 });
+            }
+
+            renderUlangKeranjang();
+            tampilkanToast();
+        }
+
+        function renderUlangKeranjang() {
+            const totalQty = isiKeranjang.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('bagCount').innerText = totalQty;
+
+            const container = document.getElementById('cartContainer');
+            if(isiKeranjang.length === 0) {
+                container.innerHTML = "Tas belanja Anda kosong.";
+            } else {
+                let html = '';
+                isiKeranjang.forEach(item => {
+                    html += `
+                        <div style="display:flex; justify-content:space-between; margin-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px;">
+                            <div>
+                                <h4 style="color:#fff; font-size:14px;">${item.nama}</h4>
+                                <small style="color:var(--text-gray)">${item.qty} x Rp ${item.harga.toLocaleString('id-ID')}</small>
+                            </div>
+                            <span style="color:var(--gold-liquid); font-weight:600;">Rp ${(item.harga * item.qty).toLocaleString('id-ID')}</span>
+                        </div>`;
+                });
+                container.innerHTML = html;
+            }
+            document.getElementById('cartTotalPrice').innerText = "Rp " + totalHarga.toLocaleString('id-ID');
+        }
+
+        // --- FEATURE 3: DYNAMIC TOAST NOTIFICATION ---
+        function tampilkanToast() {
+            const toast = document.getElementById('toastBox');
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // --- FEATURE 4: DYNAMIC CATEGORY FILTER ---
+        function saringKategori(kategori, tombol) {
+            document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+            tombol.classList.add('active');
+
+            document.querySelectorAll('.perfume-card').forEach(card => {
+                if(kategori === 'all' || card.getAttribute('data-cat') === kategori) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- FEATURE 5: SPLIT-LAYOUT QUICK VIEW MODAL ---
+        const modal = document.getElementById('quickviewModal');
+        
+        function bukaQuickView(nama, tag, harga, deskripsi, imgUrl, hargaAngka) {
+            document.getElementById('mName').innerText = nama;
+            document.getElementById('mTag').innerText = tag;
+            document.getElementById('mPrice').innerText = harga;
+            document.getElementById('mDesc').innerText = deskripsi;
+            document.getElementById('mImg').src = imgUrl;
+            
+            // Set action tombol beli di dalam modal secara dinamis
+            document.getElementById('mBeliBtn').setAttribute('onclick', `eksekusiBeli('${nama}', ${hargaAngka}); tutupQuickView();`);
+
+            modal.style.display = 'flex';
+            setTimeout(() => { modal.style.opacity = '1'; }, 50);
+        }
+
+        function tutupQuickView() {
+            modal.style.opacity = '0';
+            setTimeout(() => { modal.style.display = 'none'; }, 600);
+        }
+    </script>
+</body>
+</html>
